@@ -87,6 +87,7 @@ def test_reconstruct_stack_libertem_vs_numpy(holo_stack, lt_ctx: Context, with_r
     )
     assert res_lt.complex_wave.shape == (64, 64)
     assert res_lt.brightfield.shape == (64, 64)
+    assert res_lt.unwrapped_phase.shape == (64, 64)
     assert len(res_lt.metadata["drifts_x"]) == holo.shape[0]
     # the object moves, so there should be drift:
     assert np.max(np.abs(res_lt.metadata["drifts_x"])) > 1
