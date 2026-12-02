@@ -306,7 +306,7 @@ def _reconstruct_stack(
     res = Results(
         complex_wave=to_cpu(wave),
         brightfield=to_cpu(bf_avg),
-        unwrapped_phase=phase_unwrap(np.angle(to_cpu(wave)), method='skimage')
+        unwrapped_phase=phase_unwrap(to_cpu(wave), method="skimage"),
     )
     res.metadata_from_input(stack, holoparams)
     drifts = to_cpu(drifts)
