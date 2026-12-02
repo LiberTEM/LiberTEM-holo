@@ -26,6 +26,7 @@ from libertem_holo.base.io import InputData, Results
 from libertem_holo.base.plan import ReconstructionPlan
 from libertem_holo.base.reconstr import phase_offset_correction, reconstruct_frame
 from libertem_holo.base.utils import HoloParams, to_cpu
+from libertem_holo.base.unwrap import phase_unwrap
 
 try:
     import cupy as cp
@@ -302,7 +303,11 @@ def _reconstruct_stack(
         wave_ref, _, _ = phase_offset_correction(waves_ref, xp=xp)
 
     wave = wave_avg / wave_ref
-    res = Results(complex_wave=to_cpu(wave), brightfield=to_cpu(bf_avg))
+    res = Results(
+        complex_wave=to_cpu(wave),
+        brightfield=to_cpu(bf_avg),
+        unwrapped_phase=phase_unwrap(to_cpu(wave), method="skimage"),
+    )
     res.metadata_from_input(stack, holoparams)
     drifts = to_cpu(drifts)
     res.metadata["drifts_x"] = list(drifts[..., 0])
