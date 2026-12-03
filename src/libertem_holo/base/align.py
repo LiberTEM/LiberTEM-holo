@@ -319,6 +319,10 @@ class RegResult(NamedTuple):
     reference, a tuple of two floats (0-d `xp` arrays on cupy)"""
     corrmap: np.ndarray
 
+    @property
+    def shift_tuple(self):
+        return tuple(for_backend(x, NUMPY) for x in self.shift)
+
 
 class PreparedImage(NamedTuple):
     """Output of :meth:`Correlator.prepare_input` for the FFT-based correlators.
